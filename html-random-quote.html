@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Random Quote</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;background:#0b1220;color:#e6eef8;font:16px/1.6 system-ui;display:grid;place-items:center;min-height:100vh}
+  .card{background:#121a2b;border:1px solid #1e2a44;border-radius:16px;padding:28px;max-width:720px}
+  blockquote{font-size:1.4rem;margin:0 0 10px 0}
+  button{padding:10px 16px;border:none;border-radius:10px;background:#1d74e4;color:#fff;margin-top:10px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>💬 Random Quote</h1>
+  <blockquote id="q">Click the button to get inspired.</blockquote>
+  <div id="a" style="opacity:.8"></div>
+  <button id="btn">New Quote</button>
+</div>
+<script>
+const quotes=[
+  ['The secret of getting ahead is getting started.','Mark Twain'],
+  ['Whether you think you can or you think you can’t, you’re right.','Henry Ford'],
+  ['Do what you can, with what you have, where you are.','Theodore Roosevelt'],
+  ['It always seems impossible until it’s done.','Nelson Mandela'],
+  ['Simplicity is the soul of efficiency.','Austin Freeman']
+]
+function pick(){return quotes[Math.floor(Math.random()*quotes.length)]}
+function show(){const [t,a]=pick(); q.textContent=t; document.getElementById('a').textContent='— '+a}
+const q=document.getElementById('q'); document.getElementById('btn').onclick=show; show()
+</script>
+</body>
+</html>
